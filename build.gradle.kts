@@ -1,36 +1,74 @@
+import org.gradle.api.file.DuplicatesStrategy.EXCLUDE
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+import org.jlleitschuh.gradle.ktlint.reporter.ReporterType.HTML
+
 plugins {
-    kotlin("multiplatform") version "1.9.20-RC2"
+    application
+    jacoco
+
+    kotlin("jvm") version "1.9.20"
+
+    id("org.jlleitschuh.gradle.ktlint") version "11.6.1"
+    id("com.adarshr.test-logger") version "4.0.0"
 }
 
-group = "me.user"
-version = "1.0-SNAPSHOT"
+application {
+    mainClass.set("adventOfCode.mainKt")
+}
 
 repositories {
     mavenCentral()
 }
 
-kotlin {
-    val hostOs = System.getProperty("os.name")
-    val isArm64 = System.getProperty("os.arch") == "aarch64"
-    val isMingwX64 = hostOs.startsWith("Windows")
-    val nativeTarget = when {
-        hostOs == "Mac OS X" && isArm64 -> macosArm64("native")
-        hostOs == "Mac OS X" && !isArm64 -> macosX64("native")
-        hostOs == "Linux" && isArm64 -> linuxArm64("native")
-        hostOs == "Linux" && !isArm64 -> linuxX64("native")
-        isMingwX64 -> mingwX64("native")
-        else -> throw GradleException("Host OS is not supported in Kotlin/Native.")
+dependencies {
+    implementation(kotlin("reflect"))
+    implementation(kotlin("stdlib-jdk8"))
+    implementation("com.diogonunes:JColor:5.5.1")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.15.3")
+    implementation("org.reflections:reflections:0.10.2")
+    implementation("org.slf4j:slf4j-nop:2.0.9")
+
+    testImplementation("io.kotest:kotest-runner-junit5-jvm:5.7.2")
+    testImplementation("io.kotest:kotest-assertions-core-jvm:5.7.2")
+}
+
+ktlint {
+    reporters {
+        reporter(HTML)
+    }
+}
+
+testlogger {
+    // 15 seconds, see adventofcode.util.ConsoleFormatterKt.formatBenchmark
+    slowThreshold = 15_000
+}
+
+tasks {
+    withType<Wrapper> {
+        gradleVersion = "8.4"
     }
 
-    nativeTarget.apply {
-        binaries {
-            executable {
-                entryPoint = "main"
-            }
+    withType<KotlinCompile> {
+        kotlinOptions.jvmTarget = "1.8"
+    }
+
+    withType<Test> {
+        useJUnitPlatform()
+
+        finalizedBy("jacocoTestReport")
+    }
+
+    withType<JacocoReport> {
+        reports {
+            xml.required.set(true)
         }
     }
-    sourceSets {
-        val nativeMain by getting
-        val nativeTest by getting
+
+    withType<Jar> {
+        manifest.attributes["Main-Class"] = application.mainClass
+
+        // Include runtime dependencies (create a fat jar)
+        from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) })
+        duplicatesStrategy = EXCLUDE
     }
 }
