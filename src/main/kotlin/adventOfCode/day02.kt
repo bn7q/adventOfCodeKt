@@ -33,7 +33,11 @@ class day02 : Puzzle(2) {
             }
     }
 
-    override fun solve1(): Long {
+    override fun solve(): Pair<Long?, Long?> {
+        return solve1() to solve2()
+    }
+
+    fun solve1(): Long {
         val games = parseInput(input)
         return games
             .filter { game ->
@@ -46,7 +50,7 @@ class day02 : Puzzle(2) {
             .sumOf { it.n }
     }
 
-    override fun solve2(): Long {
+    fun solve2(): Long {
         val games = parseInput(input)
         return games
             .map { game ->

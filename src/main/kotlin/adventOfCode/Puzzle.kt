@@ -8,10 +8,9 @@ abstract class Puzzle(n: Int) {
         javaClass.classLoader.getResource("inputs/day$day.txt")?.readText()
         ?: throw FileNotFoundException("Input file for puzzle $n not found")
 
-    abstract fun solve1() : Long?
-    abstract fun solve2() : Long?
+    abstract fun solve() : Pair<Long?, Long?>
 
     fun getResults() {
-        println("day ${this.day}: ${solve1()}, ${solve2()}")
+        println("day ${this.day}: ${solve()}")
     }
 }
