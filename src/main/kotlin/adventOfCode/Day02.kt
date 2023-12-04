@@ -24,7 +24,7 @@ private data class Game(
     }
 }
 
-class day02 : Puzzle(2) {
+class Day02 : Puzzle(2) {
     private fun parseInput(text: String): List<Game> {
         return text
             .split("\n")

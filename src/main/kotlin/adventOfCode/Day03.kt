@@ -14,7 +14,7 @@ private data class Number(
     }
 }
 
-class day03 : Puzzle(3) {
+class Day03 : Puzzle(3) {
     private fun getNumbers(): List<Number> {
         return input
             .split("\n")
