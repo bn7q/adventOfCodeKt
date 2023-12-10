@@ -2,11 +2,16 @@ package adventOfCode
 
 import java.io.FileNotFoundException
 
-abstract class Puzzle(n: Int) {
+abstract class Puzzle(n: Int, testInput: Boolean = false) {
     val day = n.toString().padStart(2, '0')
     val input =
-        javaClass.classLoader.getResource("inputs/day$day.txt")?.readText()
-        ?: throw FileNotFoundException("Input file for puzzle $n not found")
+        if (!testInput) {
+            javaClass.classLoader.getResource("inputs/day$day.txt")?.readText()
+                ?: throw FileNotFoundException("Input file for puzzle $n not found")
+        } else {
+            javaClass.classLoader.getResource("inputs/testInput.txt")?.readText()
+                ?: throw FileNotFoundException("Input file 'testInput.txt' not found")
+        }
 
     abstract fun solve() : Pair<Long?, Long?>
 
