@@ -15,6 +15,10 @@ abstract class Puzzle(n: Int, testInput: Boolean = false) {
                 ?: throw FileNotFoundException("Input file 'testInput.txt' not found")
         }
 
+    fun inputLines() = input.split('\n').toTypedArray()
+    fun inputCharArrays() = inputLines().map { line -> line.toCharArray() }.toTypedArray()
+    fun inputIntArrays() = inputLines().map { line -> line.toCharArray().map { it.toString().toInt() }.toTypedArray() }.toTypedArray()
+
     abstract fun solve1() : Long?
     abstract fun solve2() : Long?
 

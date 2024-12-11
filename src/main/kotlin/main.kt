@@ -1,6 +1,5 @@
-import adventOfCode2024.Day11
-
+import adventOfCode2024.*
 
 fun main(vararg args: String) {
-    println(Day11().getResults())
+    println(Day10().getResults())
 }
