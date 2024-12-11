@@ -1,4 +1,4 @@
-package adventOfCode
+package adventOfCode2023
 
 private data class Game(
     val n: Long,

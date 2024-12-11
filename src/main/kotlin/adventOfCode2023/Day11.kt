@@ -1,4 +1,4 @@
-package adventOfCode
+package adventOfCode2023
 
 import kotlin.math.abs
 

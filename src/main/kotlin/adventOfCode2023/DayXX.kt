@@ -1,4 +1,4 @@
-package adventOfCode
+package adventOfCode2023
 
 class DayXX : Puzzle(0) {
     override fun solve(): Pair<Long?, Long?> {

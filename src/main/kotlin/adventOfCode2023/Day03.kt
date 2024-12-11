@@ -1,4 +1,4 @@
-package adventOfCode
+package adventOfCode2023
 
 private data class Number(
     val n: Long,

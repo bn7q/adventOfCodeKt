@@ -1,0 +1,31 @@
+package adventOfCode2024
+
+import java.io.FileNotFoundException
+import kotlin.time.TimedValue
+import kotlin.time.measureTimedValue
+
+abstract class Puzzle(n: Int, testInput: Boolean = false) {
+    val day = n.toString().padStart(2, '0')
+    val input =
+        if (!testInput) {
+            javaClass.classLoader.getResource("inputs/2024/Day$day.txt")?.readText()
+                ?: throw FileNotFoundException("Input file for puzzle $n not found")
+        } else {
+            javaClass.classLoader.getResource("inputs/testInput.txt")?.readText()
+                ?: throw FileNotFoundException("Input file 'testInput.txt' not found")
+        }
+
+    abstract fun solve1() : Long?
+    abstract fun solve2() : Long?
+
+    fun solve(): Pair<TimedValue<Long?>, TimedValue<Long?>> {
+        return measureTimedValue { solve1() } to measureTimedValue { solve2() }
+    }
+
+    fun getResults() {
+        println("day ${this.day}:")
+        solve().toList().forEachIndexed{ i, tv ->
+            println("${i + 1}: ${tv.value} (${tv.duration})")
+        }
+    }
+}

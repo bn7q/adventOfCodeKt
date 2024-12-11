@@ -1,4 +1,4 @@
-package adventOfCode
+package adventOfCode2023
 
 import kotlin.Long.Companion.MAX_VALUE
 import kotlin.math.max
