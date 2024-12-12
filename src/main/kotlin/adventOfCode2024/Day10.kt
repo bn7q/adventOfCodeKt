@@ -1,7 +1,7 @@
 package adventOfCode2024
 
-import utils.plane.fitsDimensions
-import utils.plane.neighbours
+import utils.Grid.fitsDimensions
+import utils.Grid.neighbours
 
 class Day10 : Puzzle(10) {
     private fun getHeads(field: Array<Array<Int>>): List<Pair<Int, Int>> {

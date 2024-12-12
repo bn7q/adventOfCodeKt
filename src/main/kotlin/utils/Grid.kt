@@ -1,8 +1,6 @@
 package utils
 
-import utils.plane.neighbours
-
-object plane {
+object Grid {
     enum class Direction(val d: Pair<Int, Int>) {
         UP(-1 to 0),
         DOWN(1 to 0),
@@ -18,6 +16,13 @@ object plane {
             }
         }
     }
+
+    fun <T> Array<Array<T>>.dimensions(): Pair<Int, Int> = this.size to this[0].size
+    fun Array<CharArray>.dimensions(): Pair<Int, Int> = this.size to this[0].size
+    fun Array<IntArray>.dimensions(): Pair<Int, Int> = this.size to this[0].size
+
+    fun Pair<Int, Int>.x() = this.first
+    fun Pair<Int, Int>.y() = this.second
 
     fun Pair<Int, Int>.fitsDimensions(dimensions: Pair<Int, Int>): Boolean {
         val (x,y) = this

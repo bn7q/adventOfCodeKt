@@ -1,7 +1,7 @@
 package adventOfCode2024
 
 class Day11 : Puzzle(11) {
-    private val mem: MutableMap<String, Pair<List<String>, List<Long>>> = mutableMapOf()
+    private val mem: MutableMap<String, Pair<List<String>, Array<Long>>> = mutableMapOf()
 
     private fun findNext(stone: String): List<String> {
         val stoneInt = stone.toLong()
@@ -15,15 +15,15 @@ class Day11 : Puzzle(11) {
         }
     }
 
-    private fun getNums(stone: String, iterations: Int): List<Long> {
-        val (next, stoneMem) = mem.getOrDefault(stone, (findNext(stone) to listOf(1L)))
+    private fun getNums(stone: String, iterations: Int): Array<Long> {
+        val (next, stoneMem) = mem.getOrDefault(stone, (findNext(stone) to arrayOf(1L)))
         val memLength = stoneMem.size
         if (iterations < memLength) {
-            return stoneMem.take(iterations + 1)
+            return stoneMem.sliceArray(0..iterations)
         } else {
-            val nums = listOf(1L).plus(next
+            val nums = arrayOf(1L).plus(next
                 .map{ getNums(it, iterations - 1) }
-                .reduce { a, b -> a.zip(b).map { pair -> pair.first + pair.second } })
+                .reduce { a, b -> a.zip(b).map { pair -> pair.first + pair.second }.toTypedArray() })
             mem[stone] = next to nums
             return nums
         }
