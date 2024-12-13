@@ -22,8 +22,10 @@ abstract class Puzzle(n: Int, testInput: Boolean = false) {
     abstract fun solve1() : Long?
     abstract fun solve2() : Long?
 
+    open fun beforeEach() {}
+
     fun solve(): Pair<TimedValue<Long?>, TimedValue<Long?>> {
-        return measureTimedValue { solve1() } to measureTimedValue { solve2() }
+        return measureTimedValue { beforeEach(); solve1() } to measureTimedValue { beforeEach(); solve2() }
     }
 
     fun getResults() {

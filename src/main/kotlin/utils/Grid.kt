@@ -21,8 +21,8 @@ object Grid {
     fun Array<CharArray>.dimensions(): Pair<Int, Int> = this.size to this[0].size
     fun Array<IntArray>.dimensions(): Pair<Int, Int> = this.size to this[0].size
 
-    fun Pair<Int, Int>.x() = this.first
-    fun Pair<Int, Int>.y() = this.second
+    fun <N:Number> Pair<N, N>.x() = this.first
+    fun <N:Number> Pair<N, N>.y() = this.second
 
     fun Pair<Int, Int>.fitsDimensions(dimensions: Pair<Int, Int>): Boolean {
         val (x,y) = this
