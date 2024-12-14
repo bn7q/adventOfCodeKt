@@ -4,10 +4,10 @@ import java.io.FileNotFoundException
 import kotlin.time.TimedValue
 import kotlin.time.measureTimedValue
 
-abstract class Puzzle(n: Int, testInput: Boolean = false) {
+abstract class Puzzle(n: Int, val isTestInput: Boolean = false) {
     val day = n.toString().padStart(2, '0')
     val input =
-        if (!testInput) {
+        if (!isTestInput) {
             javaClass.classLoader.getResource("inputs/2024/Day$day.txt")?.readText()
                 ?: throw FileNotFoundException("Input file for puzzle $n not found")
         } else {
