@@ -7,6 +7,7 @@ object Grid {
         LEFT(0 to -1),
         RIGHT(0 to 1),
         ;
+
         fun opposite(): Direction {
             return when (this) {
                 UP -> DOWN
@@ -15,11 +16,44 @@ object Grid {
                 RIGHT -> LEFT
             }
         }
+
+        fun rotate(clockwise: Boolean = true): Direction {
+            if (clockwise) {
+                return when (this) {
+                    UP -> RIGHT
+                    DOWN -> LEFT
+                    LEFT -> UP
+                    RIGHT -> DOWN
+                }
+            } else {
+                return when (this) {
+                    UP -> LEFT
+                    DOWN -> RIGHT
+                    LEFT -> DOWN
+                    RIGHT -> UP
+                }
+            }
+        }
+    }
+
+    operator fun Pair<Int, Int>.plus(other: Pair<Int, Int>): Pair<Int, Int> {
+        return Pair(this.first + other.first, this.second + other.second)
     }
 
     fun <T> Array<Array<T>>.dimensions(): Pair<Int, Int> = this.size to this[0].size
     fun Array<CharArray>.dimensions(): Pair<Int, Int> = this.size to this[0].size
     fun Array<IntArray>.dimensions(): Pair<Int, Int> = this.size to this[0].size
+
+    fun Array<CharArray>.findChar(c: Char): Pair<Int, Int>? {
+        for (x in this.indices) {
+            for (y in this[0].indices) {
+                if (this[x][y] == c) return x to y
+            }
+        }
+        return null
+    }
+
+    fun Array<CharArray>.at(p: Pair<Int, Int>) = this[p.first][p.second]
 
     fun <N:Number> Pair<N, N>.x() = this.first
     fun <N:Number> Pair<N, N>.y() = this.second
