@@ -4,7 +4,7 @@ import java.io.FileNotFoundException
 import kotlin.time.TimedValue
 import kotlin.time.measureTimedValue
 
-abstract class Puzzle(n: Int, val isTestInput: Boolean = false) {
+abstract class Puzzle(n: Int, val isTestInput: Boolean = false, val debug: Boolean = false) {
     val day = n.toString().padStart(2, '0')
     val input =
         if (!isTestInput) {
@@ -15,9 +15,15 @@ abstract class Puzzle(n: Int, val isTestInput: Boolean = false) {
                 ?: throw FileNotFoundException("Input file 'testInput.txt' not found")
         }
 
-    fun inputLines() = input.split('\n').toTypedArray()
-    fun inputCharArrays() = inputLines().map { line -> line.toCharArray() }.toTypedArray()
-    fun inputIntArrays() = inputLines().map { line -> line.toCharArray().map { it.toString().toInt() }.toTypedArray() }.toTypedArray()
+    fun printDebug(p: Any?) = if (isTestInput || debug) println(p) else Unit
+
+    fun inputLines(predicate: (String) -> Boolean = {true}) = input.split('\n').filter(predicate).toTypedArray()
+
+    fun inputCharArrays(predicate: (String) -> Boolean = {true}) =
+        inputLines(predicate).map { line -> line.toCharArray() }.toTypedArray()
+
+    fun inputIntArrays(predicate: (String) -> Boolean = {true}) =
+        inputLines(predicate).map { line -> line.toCharArray().map { it.toString().toInt() }.toTypedArray() }.toTypedArray()
 
     abstract fun solve1() : Long?
     abstract fun solve2() : Long?
