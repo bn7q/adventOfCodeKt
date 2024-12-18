@@ -25,12 +25,12 @@ abstract class Puzzle(n: Int, val isTestInput: Boolean = false, val debug: Boole
     fun inputIntArrays(predicate: (String) -> Boolean = {true}) =
         inputLines(predicate).map { line -> line.toCharArray().map { it.toString().toInt() }.toTypedArray() }.toTypedArray()
 
-    abstract fun solve1() : Long?
-    abstract fun solve2() : Long?
+    abstract fun solve1() : Any?
+    abstract fun solve2() : Any?
 
     open fun beforeEach() {}
 
-    fun solve(): Pair<TimedValue<Long?>, TimedValue<Long?>> {
+    fun solve(): Pair<TimedValue<Any?>, TimedValue<Any?>> {
         return measureTimedValue { beforeEach(); solve1() } to measureTimedValue { beforeEach(); solve2() }
     }
 

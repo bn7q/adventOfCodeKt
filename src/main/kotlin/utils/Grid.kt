@@ -40,6 +40,10 @@ object Grid {
         return Pair(this.first + other.first, this.second + other.second)
     }
 
+    operator fun Pair<Int, Int>.minus(other: Pair<Int, Int>): Pair<Int, Int> {
+        return Pair(this.first - other.first, this.second - other.second)
+    }
+
     fun <T> Array<Array<T>>.dimensions(): Pair<Int, Int> = this.size to this[0].size
     fun Array<CharArray>.dimensions(): Pair<Int, Int> = this.size to this[0].size
     fun Array<IntArray>.dimensions(): Pair<Int, Int> = this.size to this[0].size
@@ -54,6 +58,8 @@ object Grid {
     }
 
     fun Array<CharArray>.at(p: Pair<Int, Int>) = this[p.first][p.second]
+
+    fun Array<CharArray>.toTableString(): String = this.joinToString("\n") { it.joinToString("") }
 
     fun <N:Number> Pair<N, N>.x() = this.first
     fun <N:Number> Pair<N, N>.y() = this.second

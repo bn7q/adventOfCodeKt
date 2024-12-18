@@ -73,13 +73,12 @@ class Day17 : Puzzle(17) {
     private fun jnz() { if (A != 0L) ip = operand }
     private fun out() { output.add((combo(operand) and 7).toInt()) }
 
-    override fun solve1(): Long? {
+    override fun solve1(): String? {
         while (feed()) {
             ip += 2
             process()
         }
-        println(output.joinToString(","))
-        return output.joinToString("").toLongOrNull()
+        return output.joinToString(",")
     }
 
     private fun reset(a: Long) {
