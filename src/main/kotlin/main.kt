@@ -1,5 +1,5 @@
 import adventOfCode2024.*
 
 fun main(vararg args: String) {
-    println(Day18().getResults())
+    println(Day19().getResults())
 }

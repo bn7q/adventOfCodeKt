@@ -4,7 +4,6 @@ import utils.Grid.at
 import utils.Grid.fitsDimensions
 import utils.Grid.minus
 import utils.Grid.neighbours
-import utils.Grid.toTableString
 
 class Day18 : Puzzle(18) {
     private val dimensions = if (isTestInput) 7 to 7 else 71 to 71
@@ -26,7 +25,7 @@ class Day18 : Puzzle(18) {
         }
     }
 
-    private fun bestPathLength(): Long {
+    private fun bestPathLength(): Long? {
         val dist = mutableMapOf(start to 0L)
         var points = setOf(start)
         var n = 0L
@@ -34,6 +33,7 @@ class Day18 : Puzzle(18) {
         while (points.isNotEmpty() && !points.contains(end)) {
             n++
             points = points
+                .asSequence()
                 .flatMap { it.neighbours() }
                 .filter { it.fitsDimensions(dimensions) }
                 .filter { grid.at(it) == '.' }
@@ -43,7 +43,7 @@ class Day18 : Puzzle(18) {
             points.forEach { dist[it] = n }
         }
 
-        return dist[end]!!
+        return dist[end]
     }
 
     override fun solve1(): Long? {
@@ -55,14 +55,12 @@ class Day18 : Puzzle(18) {
     override fun solve2(): Any? {
         val firstFailure = bytes.indices.toList().binarySearchBy(0) { i ->
             populateGrid(bytes.take(i+1).toSet())
-            try {
-                printDebug("$i, ${bytes[i]}")
-                bestPathLength()
-                -1
-            } catch (e: Exception) {
-                1
+            printDebug("$i, ${bytes[i]}")
+            when (bestPathLength()) {
+                null -> 1
+                else -> -1
             }
-        }.unaryMinus().minus(1)
+        }.inv()
 
         return bytes[firstFailure].toList().joinToString(",")
     }
