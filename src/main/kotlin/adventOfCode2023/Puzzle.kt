@@ -3,9 +3,10 @@ package adventOfCode2023
 import java.io.FileNotFoundException
 
 abstract class Puzzle(n: Int, testInput: Boolean = false) {
+    val isTestInput = testInput || utils.RunOptions.test
     val day = n.toString().padStart(2, '0')
     val input =
-        if (!testInput) {
+        if (!isTestInput) {
             javaClass.classLoader.getResource("inputs/2023/day$day.txt")?.readText()
                 ?: throw FileNotFoundException("Input file for puzzle $n not found")
         } else {

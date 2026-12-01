@@ -1,19 +1,22 @@
 import org.gradle.api.file.DuplicatesStrategy.EXCLUDE
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.jlleitschuh.gradle.ktlint.reporter.ReporterType.HTML
 
 plugins {
     application
     jacoco
 
-    kotlin("jvm") version "1.9.20"
+    kotlin("jvm") version "2.4.21"
 
-    id("org.jlleitschuh.gradle.ktlint") version "11.6.1"
+    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
     id("com.adarshr.test-logger") version "4.0.0"
 }
 
 application {
-    mainClass.set("adventOfCode.mainKt")
+    mainClass.set("MainKt")
+}
+
+kotlin {
+    jvmToolchain(21)
 }
 
 repositories {
@@ -22,14 +25,13 @@ repositories {
 
 dependencies {
     implementation(kotlin("reflect"))
-    implementation(kotlin("stdlib-jdk8"))
     implementation("com.diogonunes:JColor:5.5.1")
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.15.3")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.23.0")
     implementation("org.reflections:reflections:0.10.2")
-    implementation("org.slf4j:slf4j-nop:2.0.9")
+    implementation("org.slf4j:slf4j-nop:2.0.20")
 
-    testImplementation("io.kotest:kotest-runner-junit5-jvm:5.7.2")
-    testImplementation("io.kotest:kotest-assertions-core-jvm:5.7.2")
+    testImplementation("io.kotest:kotest-runner-junit5-jvm:6.2.7")
+    testImplementation("io.kotest:kotest-assertions-core-jvm:6.2.7")
 }
 
 ktlint {
@@ -45,11 +47,7 @@ testlogger {
 
 tasks {
     withType<Wrapper> {
-        gradleVersion = "8.4"
-    }
-
-    withType<KotlinCompile> {
-        kotlinOptions.jvmTarget = "1.8"
+        gradleVersion = "9.9.3"
     }
 
     withType<Test> {

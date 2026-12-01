@@ -1,22 +1,35 @@
-[![official JetBrains project](https://jb.gg/badges/official-plastic.svg)](https://confluence.jetbrains.com/display/ALL/JetBrains+on+GitHub)
-[![Kotlin](https://img.shields.io/badge/Kotlin-1.9.20-blue.svg?style=flat&logo=kotlin)](https://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-blue.svg?style=flat&logo=kotlin)](https://kotlinlang.org)
 
-# Kotlin/Native Template
+# Advent of Code (Kotlin)
 
-A mostly-empty template to get started creating a Kotlin/Native project. 
+Solutions live in `src/main/kotlin/adventOfCode<year>/DayNN.kt`, inputs in `src/main/resources/inputs/<year>/`.
 
-## Getting Started
+## Run
 
-1. On the project page, click on the `Use this template` button
-2. Click on the `Create a new repository` drop-down item
-3. Fill in the details of the new repository you'll be creating under your account
-4. Click the `Create repository` button
-5. Browse to your repository and make the needed changes there.
+```sh
+./gradlew -q run                                 # latest day of the latest year
+./gradlew -q run --args="2024 19"                # specific year/day
+./gradlew -q run --args="2026 1 --test --debug"  # test input + debug output
+```
 
-## Code of conduct
+Arguments: `[year] [day] [--test] [--debug] [--help]`
 
-Please read [our code of conduct](https://github.com/jetbrains#code-of-conduct).
+- `--test` — use the test input (`inputs/2026/DayNNTest.txt`; `inputs/testInput.txt` for 2023/2024)
+- `--debug` — enable `printDebug` output (2024+)
+
+## Build
+
+```sh
+./gradlew build                  # compile, test, ktlint
+./gradlew ktlintFormat           # auto-fix style issues
+./gradlew jar -x ktlintCheck     # fat jar -> build/libs/AdventOfCode.jar
+java -jar build/libs/AdventOfCode.jar 2024 19 --test
+```
+
+## New day
+
+Copy `DayXX.kt` to `DayNN.kt`, rename the class to `DayNN` and set `Puzzle(NN)`, add `inputs/<year>/DayNN.txt` (and `DayNNTest.txt`).
 
 ## License
 
-This project is licensed under the Apache 2.0 License - see the [LICENSE.md](LICENSE.md) file for details
+Apache 2.0 — see [LICENSE](LICENSE).

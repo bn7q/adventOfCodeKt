@@ -4,7 +4,9 @@ import java.io.FileNotFoundException
 import kotlin.time.TimedValue
 import kotlin.time.measureTimedValue
 
-abstract class Puzzle(n: Int, val isTestInput: Boolean = false, val debug: Boolean = false) {
+abstract class Puzzle(n: Int, testInput: Boolean = false, debugMode: Boolean = false) {
+    val isTestInput = testInput || utils.RunOptions.test
+    val debug = debugMode || utils.RunOptions.debug
     val day = n.toString().padStart(2, '0')
     val input =
         if (!isTestInput) {
