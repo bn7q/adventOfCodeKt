@@ -1,21 +1,27 @@
 package utils
 
+import utils.Grid.Direction.DOWN
+import utils.Grid.Direction.LEFT
+import utils.Grid.Direction.RIGHT
+import utils.Grid.Direction.UP
+
 object Grid {
-    enum class Direction(val d: Pair<Int, Int>) {
+    enum class Direction(
+        val d: Pair<Int, Int>,
+    ) {
         UP(-1 to 0),
         DOWN(1 to 0),
         LEFT(0 to -1),
         RIGHT(0 to 1),
         ;
 
-        fun opposite(): Direction {
-            return when (this) {
+        fun opposite(): Direction =
+            when (this) {
                 UP -> DOWN
                 DOWN -> UP
                 LEFT -> RIGHT
                 RIGHT -> LEFT
             }
-        }
 
         fun rotate(clockwise: Boolean = true): Direction {
             if (clockwise) {
@@ -36,16 +42,22 @@ object Grid {
         }
     }
 
-    operator fun Pair<Int, Int>.plus(other: Pair<Int, Int>): Pair<Int, Int> {
-        return Pair(this.first + other.first, this.second + other.second)
-    }
+    operator fun Pair<Int, Int>.plus(other: Pair<Int, Int>): Pair<Int, Int> = Pair(this.first + other.first, this.second + other.second)
 
-    operator fun Pair<Int, Int>.minus(other: Pair<Int, Int>): Pair<Int, Int> {
-        return Pair(this.first - other.first, this.second - other.second)
+    operator fun Pair<Int, Int>.minus(other: Pair<Int, Int>): Pair<Int, Int> = Pair(this.first - other.first, this.second - other.second)
+
+    fun Pair<Int, Int>.rotate(clockwise: Boolean = true): Pair<Int, Int> {
+        if (clockwise) {
+            return Pair(this.y(), -this.x())
+        } else {
+            return Pair(-this.y(), this.x())
+        }
     }
 
     fun <T> Array<Array<T>>.dimensions(): Pair<Int, Int> = this.size to this[0].size
+
     fun Array<CharArray>.dimensions(): Pair<Int, Int> = this.size to this[0].size
+
     fun Array<IntArray>.dimensions(): Pair<Int, Int> = this.size to this[0].size
 
     fun Array<CharArray>.findChar(c: Char): Pair<Int, Int>? {
@@ -61,13 +73,14 @@ object Grid {
 
     fun Array<CharArray>.toTableString(): String = this.joinToString("\n") { it.joinToString("") }
 
-    fun <N:Number> Pair<N, N>.x() = this.first
-    fun <N:Number> Pair<N, N>.y() = this.second
+    fun <N : Number> Pair<N, N>.x() = this.first
+
+    fun <N : Number> Pair<N, N>.y() = this.second
 
     fun Pair<Int, Int>.fitsDimensions(dimensions: Pair<Int, Int>): Boolean {
-        val (x,y) = this
-        val (xMax,yMax) = dimensions
-        return x in 0..<xMax && y in 0 ..<yMax
+        val (x, y) = this
+        val (xMax, yMax) = dimensions
+        return x in 0..<xMax && y in 0..<yMax
     }
 
     fun Pair<Int, Int>.neighbours(withDiag: Boolean = false): List<Pair<Int, Int>> {
