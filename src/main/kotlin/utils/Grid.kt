@@ -46,6 +46,10 @@ object Grid {
 
     operator fun Pair<Int, Int>.minus(other: Pair<Int, Int>): Pair<Int, Int> = Pair(this.first - other.first, this.second - other.second)
 
+    operator fun Pair<Int, Int>.times(a: Int)  = Pair(this.first * a, this.second * a)
+
+    operator fun Pair<Int, Int>.div(a: Int)  = Pair(this.first / a, this.second / a)
+
     fun Pair<Int, Int>.rotate(clockwise: Boolean = true): Pair<Int, Int> {
         if (clockwise) {
             return Pair(this.y(), -this.x())
