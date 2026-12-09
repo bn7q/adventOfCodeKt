@@ -6,6 +6,8 @@ import utils.Grid.Direction.RIGHT
 import utils.Grid.Direction.UP
 
 object Grid {
+    typealias Vect = Pair<Int, Int>
+
     enum class Direction(
         val d: Pair<Int, Int>,
     ) {
@@ -78,6 +80,8 @@ object Grid {
     fun Array<CharArray>.at(p: Pair<Int, Int>) = this[p.first][p.second]
 
     fun Array<CharArray>.toTableString(): String = this.joinToString("\n") { it.joinToString("") }
+
+    fun <T> Array<Array<T>>.toTableString(): String = this.joinToString("\n") { it.joinToString("") }
 
     fun <N : Number> Pair<N, N>.x() = this.first
 
