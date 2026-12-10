@@ -77,7 +77,29 @@ object Grid {
         return null
     }
 
+    fun <T> Array<Array<T>>.find(predicate: (T) -> Boolean): Pair<Int, Int>? {
+        val result = mutableListOf<Pair<Int, Int>>()
+        for (x in this.indices) {
+            for (y in this[0].indices) {
+                if (predicate(this[x][y])) return x to y
+            }
+        }
+        return null
+    }
+
+    fun <T> Array<Array<T>>.findAll(predicate: (T) -> Boolean): List<Pair<Int, Int>> {
+        val result = mutableListOf<Pair<Int, Int>>()
+        for (x in this.indices) {
+            for (y in this[0].indices) {
+                if (predicate(this[x][y])) result.addLast(x to y)
+            }
+        }
+        return result
+    }
+
     fun Array<CharArray>.at(p: Pair<Int, Int>) = this[p.first][p.second]
+
+    fun <T> Array<Array<T>>.at(p: Vect) = this[p.first][p.second]
 
     fun Array<CharArray>.toTableString(): String = this.joinToString("\n") { it.joinToString("") }
 
