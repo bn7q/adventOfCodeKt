@@ -77,6 +77,16 @@ object Grid {
         return null
     }
 
+    fun Array<CharArray>.findAll(c: Char): List<Pair<Int, Int>> {
+        val result = mutableListOf<Pair<Int, Int>>()
+        for (x in this.indices) {
+            for (y in this[0].indices) {
+                if (this[x][y] == c) result.addLast(x to y)
+            }
+        }
+        return result
+    }
+
     fun <T> Array<Array<T>>.find(predicate: (T) -> Boolean): Pair<Int, Int>? {
         val result = mutableListOf<Pair<Int, Int>>()
         for (x in this.indices) {
