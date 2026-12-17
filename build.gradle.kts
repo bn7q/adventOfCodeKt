@@ -26,9 +26,9 @@ repositories {
 dependencies {
     implementation(kotlin("reflect"))
     implementation("com.diogonunes:JColor:5.5.1")
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.23.0")
     implementation("org.reflections:reflections:0.10.2")
     implementation("org.slf4j:slf4j-nop:2.0.20")
+    implementation("org.ejml:ejml-simple:0.46.1")
 
     testImplementation("io.kotest:kotest-runner-junit5-jvm:6.2.7")
     testImplementation("io.kotest:kotest-assertions-core-jvm:6.2.7")

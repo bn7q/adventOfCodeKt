@@ -101,13 +101,13 @@ class Day09 : Puzzle(9) {
             return if (coord.fitsDimensions(dimensions)) { grid.at(coord).tile } else null
         }
 
-        fun setTile(coord: Vect, tile: Tile): List<Vect> {
+        fun setTile(coord: Vect, tile: Tile) {
             val id = tile.directions.fold(grid.at(coord).section, {
                 id, direction -> connectSections(id, grid.at(coord + direction.d).section)
             })
             val cell = Cell(tile, id, tile.directions, emptySet())
             grid[coord.first][coord.second] = cell
-            return updateNeighbours(coord, cell)
+            updateNeighbours(coord, cell)
         }
 
         fun cost() =
@@ -150,75 +150,24 @@ class Day09 : Puzzle(9) {
         var step = 1
         while (toCheck.isNotEmpty()) {
             val modified = mutableSetOf<Vect>()
-            val updated = mutableSetOf<Vect>()
             for (point in toCheck) {
                 val cell = grid.getCell(point)
                 if (cell?.tile != Tile.DMG) continue
+                grid.updateAvailability(point, cell)
                 if (cell.necessary.size == 2 || cell.available.size == 2) {
                     val directions = if (cell.necessary.size == 2) { cell.necessary } else { cell.available }
                     val fittingTile = tilesByDirection[directions.sorted()]!!
-                    updated += grid.setTile(point, fittingTile)
+                    grid.setTile(point, fittingTile)
                     modified += point
                 }
             }
-            printDebug(grid.grid.toTableString() + "\n")
+//            printDebug(grid.grid.toTableString() + "\n")
             printDebug("Step ${step++}, DMG left: ${grid.grid.findAll { it.tile == Tile.DMG }.size} / ${grid.loopSize}\n")
 //            printDebug(grid.grid.joinToString("\n") { it.map { ("  " + it.section.toString()).takeLast(2) }.joinToString("") }  + "\n")
-            toCheck = modified.flatMap { it.neighbours() }.toSet() + updated
-
-            if (toCheck.isEmpty()) {
-                grid.grid.forEachIndexed { i, row ->
-                    listOf(UP, DOWN).forEach { direction ->
-                        val dirAvailableCells = row.mapIndexedNotNull { j, cell -> if (cell.available.contains(direction)) {Pair(i,j) to cell} else null }
-                        if (dirAvailableCells.size == 1) {
-                            val existingDirs = row.filter { it.tile != Tile.DMG }.count { it.necessary.contains(direction) }
-                            if (existingDirs % 2 == 0) {
-                                if (direction in dirAvailableCells.first().second.available) {
-                                    dirAvailableCells.first().second.available -= direction
-                                    updated += dirAvailableCells.first().first
-                                }
-                            } else {
-                                if (direction !in dirAvailableCells.first().second.necessary) {
-                                    dirAvailableCells.first().second.necessary += direction
-                                    updated += dirAvailableCells.first().first
-                                }
-                            }
-                        }
-                    }
-                }
-                (0..<grid.dimensions.second).forEach { j ->
-                    listOf(LEFT, RIGHT).forEach { direction ->
-                        val dirAvailableCells = (0..<grid.dimensions.first).mapNotNull { i ->
-                            val cell = grid.grid[i][j]
-                            if (cell.available.contains(direction)) {Pair(i,j) to cell} else null
-                        }
-                        if (dirAvailableCells.size == 1) {
-                            val existingDirs = (0..<grid.dimensions.first).count { i ->
-                                val cell = grid.grid[i][j]
-                                cell.tile != Tile.DMG && cell.necessary.contains(direction)
-                            }
-                            if (existingDirs % 2 == 0) {
-                                if (direction in dirAvailableCells.first().second.available) {
-                                    dirAvailableCells.first().second.available -= direction
-                                    updated += dirAvailableCells.first().first
-                                }
-                            } else {
-                                if (direction !in dirAvailableCells.first().second.necessary) {
-                                    dirAvailableCells.first().second.necessary += direction
-                                    updated += dirAvailableCells.first().first
-                                }
-                            }
-                        }
-                    }
-                }
-                toCheck = updated
-            }
-
-            if (toCheck.isEmpty() && step < 100) {
-                toCheck = grid.grid.findAll { it.tile == Tile.DMG }.toSet()
-                toCheck.forEach { grid.updateAvailability(it, grid.grid.at(it)) }
-                printDebug("start again for all DMG")
-            }
+            toCheck = modified.flatMap { it.neighbours() }.toSet() +
+                    modified
+                       .map { grid.getCell(it)!!.section }
+                       .flatMap { grid.sections[it]!!.filter { grid.getCell(it)!!.tile == Tile.DMG } }
         }
 
         return grid.cost()
